@@ -1,0 +1,108 @@
+{%- assign sourcePath = page.inputPath | remove_first: "./" -%}
+{%- if site.repository.url != "" -%}
+  {%- assign editUrl = site.repository.url | append: "/edit/" | append: site.repository.branch | append: "/" | append: sourcePath -%}
+  {%- assign historyUrl = site.repository.url | append: "/commits/" | append: site.repository.branch | append: "/" | append: sourcePath -%}
+  {%- assign sourceUrl = site.repository.url | append: "/blob/" | append: site.repository.branch | append: "/" | append: sourcePath -%}
+{%- endif -%}
+{%- assign fullTitle = title -%}
+{%- if namespace -%}{%- assign fullTitle = namespace | append: ":" | append: title -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.language }}" dir="ltr">
+  {% include "head.liquid" %}
+  <body>
+    <a class="visually-hidden" href="#bodyContent">Jump to content</a>
+    <div class="mw-page-container">
+      <div class="mw-page-container-inner">
+
+        {% include "topbar.liquid" %}
+
+        {%- if site.features.toc and toc != false -%}
+        <div class="vector-column-start">
+          <div class="vector-sticky-pinned-container">
+            <nav id="vector-toc" class="vector-toc" aria-label="Contents">
+              <div class="vector-pinnable-header">
+                <h2 class="label">Contents</h2>
+                <button type="button" data-action="hide-toc">hide</button>
+              </div>
+              <ul class="vector-toc-contents" data-toc></ul>
+            </nav>
+          </div>
+        </div>
+        {%- endif -%}
+
+        <main id="content" class="mw-body">
+          <header class="mw-body-header vector-page-titlebar">
+            <div class="vector-page-titlebar-start">
+              {%- if site.features.toc and toc != false -%}
+              <div class="vector-dropdown vector-page-titlebar-toc">
+                <button type="button" class="button-quiet icon-only" data-dropdown aria-label="Toggle the table of contents" title="Toggle the table of contents">
+                  <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zM3 3v2h14V3z"/></svg>
+                </button>
+                <div class="vector-dropdown-content align-left">
+                  <div class="vector-pinnable-header">
+                    <span class="label">Contents</span>
+                    <button type="button" data-action="show-toc">move to sidebar</button>
+                  </div>
+                  <ul class="vector-toc-contents" data-toc></ul>
+                </div>
+              </div>
+              {%- endif -%}
+              <h1 id="firstHeading" class="firstHeading mw-first-heading">
+                {%- if namespace -%}<span class="mw-page-title-namespace">{{ namespace }}</span><span class="mw-page-title-separator">:</span>{%- endif -%}
+                <span class="mw-page-title-main">{{ title }}</span>
+              </h1>
+            </div>
+            {%- if site.features.languages -%}
+            <div class="vector-dropdown mw-portlet-lang">
+              <button type="button" class="button-quiet" data-dropdown aria-label="This article exists only in this language">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M20 18h-1.44a.6.6 0 0 1-.4-.12.8.8 0 0 1-.23-.31L17 15h-5l-1 2.54a.8.8 0 0 1-.22.3.6.6 0 0 1-.4.14H9l4.55-11.47h1.89zm-3.53-4.31L14.89 9.5a12 12 0 0 1-.39-1.24q-.09.37-.19.69l-.19.56-1.58 4.19zm-6.3-1.58a13.4 13.4 0 0 1-2.91-1.41 11.46 11.46 0 0 0 2.81-5.37H12V4H7.31a4 4 0 0 0-.2-.56C6.87 2.79 6.6 2 6.6 2l-1.47.5s.4.89.6 1.5H0v1.33h2.15A11.23 11.23 0 0 0 5 10.7a17.2 17.2 0 0 1-5 2.1q.56.82.87 1.38a23.3 23.3 0 0 0 5.22-2.51 15.6 15.6 0 0 0 3.56 1.77zM3.63 5.33h4.91a8.1 8.1 0 0 1-2.45 4.45 9.1 9.1 0 0 1-2.46-4.45"/></svg>
+                <span class="lang-label">Add languages</span>
+                <svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z"/></svg>
+              </button>
+              <div class="vector-dropdown-content align-right">
+                <p class="dropdown-note">Language links are at the top of the page.</p>
+                <p class="dropdown-note subtle">This article exists only in this language.</p>
+              </div>
+            </div>
+            {%- endif -%}
+          </header>
+
+          {%- if site.features.tabs -%}
+          {% include "toolbar.liquid" %}
+          {%- endif -%}
+
+          <div class="mw-content-container-wrap">
+            <div id="bodyContent" class="vector-body" aria-labelledby="firstHeading">
+              <div id="siteSub">{{ site.siteSub }}</div>
+              <div id="contentSub">{{ contentSub }}</div>
+              <div id="mw-content-text" class="mw-body-content">
+                <div class="mw-parser-output clearfix"{% if site.features.editLinks and editUrl %} data-edit-url="{{ editUrl }}"{% endif %}>
+                  {%- if hatnote -%}<div role="note" class="hatnote">{{ hatnote | markdownInline }}</div>{%- endif -%}
+                  {%- if infobox -%}{% include "infobox.liquid" %}{%- endif -%}
+                  {{ content }}
+                </div>
+              </div>
+              {%- if categories and categories.size > 0 -%}
+              <div id="catlinks" class="catlinks">
+                <a href="/category/" title="Help:Category">Categories</a>:
+                <ul>
+                  {%- for category in categories -%}<li><a href="/category/{{ category | slugify }}/">{{ category }}</a></li>{%- endfor -%}
+                </ul>
+              </div>
+              {%- endif -%}
+            </div>
+
+            {%- if site.features.appearance -%}
+            {% include "appearance.liquid" %}
+            {%- endif -%}
+          </div>
+        </main>
+
+        <div class="mw-footer-container">
+          {% include "footer.liquid" %}
+        </div>
+      </div>
+    </div>
+    <script src="/wikiportfolio/wikiportfolio.js" defer></script>
+  </body>
+</html>

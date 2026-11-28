@@ -1,0 +1,12 @@
+---
+permalink: /wikiportfolio/search-index.json
+layout: false
+eleventyExcludeFromCollections: true
+---
+[
+{%- for item in collections.wikiArticles -%}
+{%- assign label = item.data.title -%}
+{%- if item.data.namespace -%}{%- assign label = item.data.namespace | append: ":" | append: item.data.title -%}{%- endif -%}
+{"title": {{ label | json }}, "url": {{ item.url | json }}, "desc": {{ item.data.summary | default: "" | json }}, "image": {{ item.data.infobox.image | default: "" | json }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]

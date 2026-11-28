@@ -1,0 +1,37 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ fullTitle }} - {{ site.name }}</title>
+  <meta name="description" content="{{ summary | default: site.description | stripTags | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="{{ fullTitle | escape }}">
+  <meta property="og:site_name" content="{{ site.name | escape }}">
+  {%- if infobox.image %}
+  <meta property="og:image" content="{% if infobox.image contains '://' %}{{ infobox.image }}{% else %}{{ site.url }}{{ infobox.image }}{% endif %}">
+  {%- endif %}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function get(key) { try { return localStorage.getItem("wikiportfolio-" + key); } catch (e) { return null; } }
+      var theme = get("theme");
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      var size = get("text-size");
+      if (size === "small" || size === "large") root.setAttribute("data-text-size", size);
+      if (get("width") === "wide") root.setAttribute("data-width", "wide");
+      if (get("toc-hidden") === "1") root.classList.add("toc-hidden");
+      if (get("appearance-hidden") === "1") root.classList.add("appearance-hidden");
+    })();
+  </script>
+  <link rel="stylesheet" href="/wikiportfolio/wikiportfolio.css">
+  {%- if site.customCss %}
+  <link rel="stylesheet" href="{{ site.customCss }}">
+  {%- endif %}
+  {%- if site.favicon %}
+  <link rel="icon" href="{{ site.favicon }}">
+  {%- else %}
+  <link rel="icon" href="/wikiportfolio/favicon.svg" type="image/svg+xml">
+  {%- endif %}
+  {%- for tag in site.headTags %}
+  {{ tag }}
+  {%- endfor %}
+</head>

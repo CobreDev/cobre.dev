@@ -1,0 +1,162 @@
+{
+  "url": "https://cobre.dev",
+  "language": "en",
+  "description": "Cobre's portfolio site.",
+  "favicon": "/favicon-32x32.png",
+  "headTags": [
+    "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\">",
+    "<link rel=\"manifest\" href=\"/site.webmanifest\">"
+  ],
+  "repository": {
+    "url": "https://github.com/cobredev/cobre.dev",
+    "branch": "main"
+  },
+  "features": {
+    "tabs": false,
+    "languages": false,
+    "editLinks": false,
+    "appearance": true,
+    "search": true,
+    "toc": true
+  },
+  "talkPage": "/links/",
+  "headerLinks": [
+    {
+      "text": "Photography",
+      "url": "/photography/"
+    },
+    {
+      "text": "Contact",
+      "url": "mailto:cobre@cobre.dev"
+    },
+    {
+      "text": "GitHub",
+      "url": "https://github.com/cobredev"
+    }
+  ],
+  "userMenu": [
+    {
+      "items": [
+        {
+          "text": "GitHub",
+          "url": "https://github.com/cobredev"
+        },
+        {
+          "text": "Twitter",
+          "url": "https://twitter.com/cobredev"
+        },
+        {
+          "text": "Email",
+          "url": "mailto:cobre@cobre.dev"
+        },
+        {
+          "text": "Photography Portfolio",
+          "url": "https://cobre.photos/"
+        },
+        {
+          "text": "Instagram",
+          "url": "https://www.instagram.com/cobre.photos/"
+        }
+      ]
+    },
+    {
+      "heading": "Pages for logged out editors",
+      "items": [
+        {
+          "text": "Talk",
+          "url": "/links/"
+        },
+        {
+          "text": "Contributions",
+          "url": "https://github.com/cobredev/cobre.dev/"
+        }
+      ]
+    }
+  ],
+  "mainMenu": [
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "text": "Main page",
+          "url": "/",
+          "title": "Visit the main page"
+        },
+        {
+          "text": "Contents",
+          "url": "/#Notable_Projects",
+          "title": "Guides to browsing this site"
+        },
+        {
+          "text": "Current events",
+          "url": "/projects/esp32-hud/",
+          "title": "Find background information on current events"
+        },
+        {
+          "text": "Random article",
+          "action": "random",
+          "title": "Visit a randomly selected article"
+        },
+        {
+          "text": "About",
+          "url": "/"
+        },
+        {
+          "text": "Contact us",
+          "url": "/links/"
+        }
+      ]
+    },
+    {
+      "heading": "Contribute",
+      "items": [
+        {
+          "text": "Help",
+          "url": "https://github.com/cobredev/cobre.dev/"
+        },
+        {
+          "text": "Photography",
+          "url": "/photography/"
+        },
+        {
+          "text": "Recent changes",
+          "url": "https://github.com/cobredev/cobre.dev/commits/main/"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "license": {
+      "text": "MIT License",
+      "url": "https://github.com/cobredev/cobre.dev/blob/main/LICENSE"
+    },
+    "text": "",
+    "links": [
+      {
+        "text": "Contact Cobre",
+        "url": "/links/"
+      },
+      {
+        "text": "About",
+        "url": "/"
+      },
+      {
+        "text": "Source code",
+        "url": "https://github.com/cobredev/cobre.dev/"
+      },
+      {
+        "text": "Photography",
+        "url": "/photography/"
+      },
+      {
+        "text": "Email",
+        "url": "mailto:cobre@cobre.dev"
+      },
+      {
+        "text": "Links",
+        "url": "/links/"
+      }
+    ],
+    "badges": []
+  }
+}

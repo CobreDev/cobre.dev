@@ -1,17 +1,19 @@
+// Wikiportfolio site configuration.
+// You can add your own Eleventy configuration below the plugin line.
+const wikiportfolio = require("./wikiportfolio/plugin");
+
 module.exports = function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy("src/assets/img/*");
-  // Tailwind compiles src/assets/css/style.css into _site itself; copying the raw
-  // file here would overwrite that output with unprocessed @tailwind directives.
-  eleventyConfig.setServerOptions({ watch: ["_site/assets/css/**/*.css"] });
-  eleventyConfig.addPassthroughCopy({ "src/assets/favicon": "/" });
-  eleventyConfig.ignores.add("src/now/index.liquid");
-  eleventyConfig.ignores.add("src/extracurriculars/powerlifting.liquid");
+  eleventyConfig.addPlugin(wikiportfolio);
 
   return {
     dir: {
-      input: "src",
+      input: "content",
+      includes: "../wikiportfolio/includes",
+      layouts: "../wikiportfolio/layouts",
+      data: "_data",
       output: "_site",
     },
-    passthroughFileCopy: true
+    markdownTemplateEngine: "liquid",
+    htmlTemplateEngine: "liquid",
   };
 };
