@@ -34,7 +34,7 @@ TelemetryDash covers the [Cup Series](https://en.wikipedia.org/wiki/NASCAR_Cup_S
 
 ## Architecture
 
-The application consists of a [React](https://en.wikipedia.org/wiki/React_(software)) front end built for both desktop and phone, and a Hono JSON API, packaged together as a single [Docker](https://en.wikipedia.org/wiki/Docker_(software)) container. Every push builds a new image with [GitHub Actions](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions), and it runs on Cobre's [Unraid](https://en.wikipedia.org/wiki/Unraid) server. Sessions are saved to disk, so a restart during a race does not lose data.[^repo]
+The application consists of a [React](https://en.wikipedia.org/wiki/React_(software)) front end built for both desktop and phone, and a Hono JSON API, packaged together as a single [Docker](https://en.wikipedia.org/wiki/Docker_(software)) container. Every push builds a new image with [GitHub Actions](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions). Sessions are saved to disk, so a restart during a race does not lose data.[^repo]
 
 ## Data
 

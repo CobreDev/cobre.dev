@@ -27,7 +27,7 @@ Each race page shows a driver table (best lap, average lap and consistency), a l
 
 ## Architecture
 
-Karting Hub has no runtime dependencies: a single [Node.js](https://en.wikipedia.org/wiki/Node.js) server, plain browser JavaScript, and [JSON](https://en.wikipedia.org/wiki/JSON) files on disk. It is shipped as a [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image that runs on Cobre's [Unraid](https://en.wikipedia.org/wiki/Unraid) server. A native [SwiftUI](https://en.wikipedia.org/wiki/SwiftUI) iOS app talks to the same server.[^repo]
+Karting Hub has no runtime dependencies: a single [Node.js](https://en.wikipedia.org/wiki/Node.js) server, plain browser JavaScript, and [JSON](https://en.wikipedia.org/wiki/JSON) files on disk. It is shipped as a [Docker](https://en.wikipedia.org/wiki/Docker_(software)) image. A native [SwiftUI](https://en.wikipedia.org/wiki/SwiftUI) iOS app talks to the same server.[^repo]
 
 ## References
 

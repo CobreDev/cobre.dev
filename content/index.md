@@ -26,7 +26,7 @@ categories:
   - Living people
 ---
 
-**Cobre** (also known as **Cooper** and by the username **CobreDev**) is a photographer and hobbyist software developer with a passion for [photography](/photography/) and technology.[^site] Cobre's recent work includes apps for the [Pebble](https://en.wikipedia.org/wiki/Pebble_(watch)) smartwatch, [3D printers](https://en.wikipedia.org/wiki/3D_printing), self-hosted tools running on a home server, and dashboards for motor racing.{% cn %}
+**Cobre** (also known as **Cooper** and by the username **CobreDev**) is a photographer and hobbyist software developer with a passion for [photography](/photography/) and technology.[^site] Cobre's recent work includes apps for the [Pebble](https://en.wikipedia.org/wiki/Pebble_(watch)) smartwatch, [3D printers](https://en.wikipedia.org/wiki/3D_printing), self-hosted tools, and dashboards for motor racing.{% cn %}
 
 Cobre's best-known projects include the [Blotch](/projects/blotch/) watchface, the [Big Date](/projects/big-date/) Pebble app, a [Trinity](/projects/trinity/) CoreXY 3D printer conversion, and [Karting Hub](/projects/karting-hub/), a lap-time dashboard for endurance kart racing.[^github]
 
@@ -48,7 +48,7 @@ Since April 2025, Cobre has worked on [Trinity](/projects/trinity/), a conversio
 
 ### Motorsport
 
-In October 2026 Cobre released two racing-related web applications. [TelemetryDash](/projects/telemetrydash/) is a live statistics dashboard for [NASCAR](https://en.wikipedia.org/wiki/NASCAR) national series races, and [Karting Hub](/projects/karting-hub/) turns timing exports from endurance kart races into shareable per-driver statistics.[^github] Both are self-hosted on Cobre's [Unraid](https://en.wikipedia.org/wiki/Unraid) home server.
+In October 2026 Cobre released two racing-related web applications. [TelemetryDash](/projects/telemetrydash/) is a live statistics dashboard for [NASCAR](https://en.wikipedia.org/wiki/NASCAR) national series races, and [Karting Hub](/projects/karting-hub/) turns timing exports from endurance kart races into shareable per-driver statistics.[^github]
 
 ### Hardware
 
@@ -85,7 +85,6 @@ Cobre's most recent project, the [ESP32 HUD](/projects/esp32-hud/) (November 202
 - [Pebble (watch)](https://en.wikipedia.org/wiki/Pebble_(watch))
 - [Rebble](https://en.wikipedia.org/wiki/Rebble)
 - [Klipper (firmware)](https://en.wikipedia.org/wiki/Klipper_(firmware))
-- [Self-hosting (web services)](https://en.wikipedia.org/wiki/Self-hosting_(web_services))
 
 ## References
 
