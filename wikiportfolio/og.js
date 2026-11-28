@@ -127,7 +127,9 @@ function extractPage(html) {
       rows,
     };
   }
-  const headings = [...withoutInfobox.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => stripTags(m[1]))
+  const leadIndex = leadHtml ? withoutInfobox.indexOf(leadHtml) : 0;
+  const afterLead = withoutInfobox.slice(Math.max(0, leadIndex + leadHtml.length));
+  const headings = [...afterLead.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => stripTags(m[1]))
     .filter((text) => text && !/^(Contents|References|External links|See also|Notes)$/i.test(text));
   return { title, siteSub, lead: paragraphRuns(leadHtml), infobox, nextHeading: headings[0] || "" };
 }

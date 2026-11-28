@@ -117,6 +117,15 @@ and add `{% include "navbox.liquid", box: navboxes.main %}` to the bottom of an 
 
 Every name in an article's `categories` list gets a page at `/category/<slug>/`, listing its members alphabetically like a Wikipedia category. `/category/` lists all categories.
 
+## Link previews
+
+When someone shares a link in iMessage, Slack, Discord or X, they see a 1200×630 card that looks like the top of your Wikipedia article: the header, the serif title, the opening paragraph, and a small infobox with the article's image. The build generates one PNG per page at `/og/<page>.png` and adds the Open Graph tags for it.
+
+- Set `url` in `wikiportfolio.config.json` to your real address. Link previews need absolute image URLs.
+- On Cloudflare Pages, preview deployments automatically use their own `*.pages.dev` address, so you can test previews before merging. On other hosts, set the `WIKIPORTFOLIO_URL` environment variable for preview builds.
+- Remote infobox images are downloaded at build time. PNG, JPEG, GIF and SVG work; other formats are left out of the card.
+- Set `features.ogImages` to `false` to skip the cards and use the infobox image directly.
+
 ## Configuration
 
 All settings live in `wikiportfolio.config.json`. Anything you leave out uses the default.
@@ -139,6 +148,7 @@ All settings live in `wikiportfolio.config.json`. Anything you leave out uses th
 | `features.appearance` | `true` | The Appearance panel (text size, width, dark mode) |
 | `features.search` | `true` | Search box with instant suggestions |
 | `features.toc` | `true` | The table of contents sidebar |
+| `features.ogImages` | `true` | Generate a Wikipedia-style link preview card for every page (see [Link previews](#link-previews)) |
 | `talkPage` | `"/talk/"` | Where the Talk tab points |
 | `headerLinks` | `[]` | Text links at the top right: `{ "text", "url" }` |
 | `userMenu` | `[]` | Sections for the "…" menu: `{ "heading", "items": [{ "text", "url" }] }` |
