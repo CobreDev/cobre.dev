@@ -1,22 +1,19 @@
 {
-  "name": "pbossev.pages.dev",
+  "name": "cobre.dev",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Cobre's portfolio, built with Wikiportfolio.",
+  "private": true,
+  "license": "MIT",
   "scripts": {
-    "start": "npm-run-all -p dev:*",
-    "build": "run-s build:11ty build:css",
-    "dev:11ty": "eleventy --serve",
-    "dev:css": "tailwindcss -i src/assets/css/style.css -o _site/assets/css/style.css --watch=always",
-    "build:11ty": "eleventy",
-    "build:css": "tailwindcss -i src/assets/css/style.css -o _site/assets/css/style.css --minify"
+    "start": "eleventy --serve",
+    "build": "eleventy"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "npm-run-all": "^4.1.5",
-    "tailwindcss": "^3.3.7"
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "markdown-it": "14.1.0",
+    "markdown-it-footnote": "4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
