@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { unescapeAll: decode } = require("markdown-it")().utils;
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -41,21 +42,8 @@ function loadFonts() {
 
 /* ---------- HTML helpers ---------- */
 
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'", nbsp: " ", ndash: "–", mdash: "—", reg: "®" };
-function decode(text) {
-  return String(text)
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
-    .replace(/&([a-z0-9#]+);/gi, (m, name) => (name in ENTITIES ? ENTITIES[name] : m));
-}
-
 function stripTags(html) {
   return decode(String(html).replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
-}
-
-function match(html, regex) {
-  const m = html.match(regex);
-  return m ? m[1] : "";
 }
 
 /** Split a paragraph into styled runs: plain, bold, or link. */
@@ -85,63 +73,77 @@ function paragraphRuns(html) {
   return runs;
 }
 
+/** Cut text to at most `max` characters at a word boundary, ending in "…". */
+function ellipsize(text, max) {
+  if (text.length <= max) return text;
+  return text.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/, "") + "…";
+}
+
 function truncateRuns(runs, maxChars) {
   const out = [];
   let used = 0;
   for (const run of runs) {
     if (used >= maxChars) break;
-    let text = run.text;
-    if (used + text.length > maxChars) {
-      text = text.slice(0, maxChars - used).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/, "") + "…";
-      out.push({ ...run, text });
-      break;
-    }
-    used += text.length;
+    const text = ellipsize(run.text, maxChars - used);
     out.push({ ...run, text });
+    if (text !== run.text) break;
+    used += text.length;
   }
   return out;
 }
 
-/** Pull what the card needs out of a rendered article page. */
-function extractPage(html) {
-  const title = stripTags(match(html, /<h1 id="firstHeading"[^>]*>([\s\S]*?)<\/h1>/));
-  const siteSub = stripTags(match(html, /<div id="siteSub">([\s\S]*?)<\/div>/));
-  const body = html.slice(html.indexOf('class="mw-parser-output') >= 0 ? html.indexOf('class="mw-parser-output') : 0);
-  const withoutInfobox = body.replace(/<table class="infobox[\s\S]*?<\/table>/, "");
-  const leadHtml = match(withoutInfobox, /<p\b[^>]*>([\s\S]*?)<\/p>/);
+const BOILERPLATE_HEADINGS = /^(Contents|References|External links|See also|Notes)$/i;
 
-  const infoboxHtml = match(body, /(<table class="infobox[\s\S]*?<\/table>)/);
-  let infobox = null;
-  if (infoboxHtml) {
-    const rows = [];
-    const rowRe = /<th scope="row" class="infobox-label">([\s\S]*?)<\/th><td class="infobox-data">([\s\S]*?)<\/td>/g;
-    let r;
-    while ((r = rowRe.exec(infoboxHtml))) {
-      const value = stripTags(r[2].replace(/<\/li>\s*<li>/g, "</li>, <li>"));
-      if (value) rows.push({ label: stripTags(r[1]), value });
-    }
-    infobox = {
-      title: stripTags(match(infoboxHtml, /class="infobox-above">([\s\S]*?)<\/th>/)) || title,
-      image: decode(match(infoboxHtml, /class="infobox-image">\s*<img src="([^"]+)"/)),
-      caption: stripTags(match(infoboxHtml, /class="infobox-caption">([\s\S]*?)<\/div>/)),
+/**
+ * What a page's card shows: the title and infobox from its front matter, and
+ * the first paragraph and following section heading from its rendered content.
+ * `renderInline` renders Markdown inline (infobox values and captions accept Markdown).
+ */
+function pageCard({ fullTitle, title, infobox, content }, renderInline) {
+  const html = String(content ?? "");
+  const lead = html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/);
+  const afterLead = lead ? html.slice(lead.index + lead[0].length) : html;
+  const nextHeading = [...afterLead.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
+    .map((m) => stripTags(m[1]))
+    .find((text) => text && !BOILERPLATE_HEADINGS.test(text));
+  const plain = (markdown) => stripTags(renderInline(String(markdown ?? "")));
+
+  let box = null;
+  if (infobox) {
+    const rows = (infobox.rows || [])
+      .map((row) => (Array.isArray(row) ? { label: row[0], value: row[1] } : row || {}))
+      .filter((row) => row.label && row.value !== undefined && !row.header)
+      .map((row) => ({ label: stripTags(row.label), value: plain(row.value) }))
+      .filter((row) => row.value);
+    box = {
+      title: stripTags(infobox.title || title),
+      image: infobox.image || "",
+      caption: infobox.caption ? plain(infobox.caption) : "",
       rows,
     };
   }
-  const leadIndex = leadHtml ? withoutInfobox.indexOf(leadHtml) : 0;
-  const afterLead = withoutInfobox.slice(Math.max(0, leadIndex + leadHtml.length));
-  const headings = [...afterLead.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => stripTags(m[1]))
-    .filter((text) => text && !/^(Contents|References|External links|See also|Notes)$/i.test(text));
-  return { title, siteSub, lead: paragraphRuns(leadHtml), infobox, nextHeading: headings[0] || "" };
+  return {
+    title: stripTags(fullTitle),
+    lead: paragraphRuns(lead ? lead[1] : ""),
+    infobox: box,
+    nextHeading: nextHeading || "",
+  };
 }
 
 /* ---------- Images ---------- */
 
-const imageCache = new Map();
+// src -> Promise<data URI | null>, pruned to the images used by the latest build
+let imageCache = new Map();
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml" };
 
-async function loadImage(src, outputDir) {
+function loadImage(src, outputDir, used) {
   if (!src) return null;
-  if (imageCache.has(src)) return imageCache.get(src);
+  if (!imageCache.has(src)) imageCache.set(src, readImage(src, outputDir));
+  used.set(src, imageCache.get(src));
+  return imageCache.get(src);
+}
+
+async function readImage(src, outputDir) {
   let result = null;
   try {
     if (/^https?:\/\//i.test(src)) {
@@ -161,7 +163,6 @@ async function loadImage(src, outputDir) {
   } catch (error) {
     result = null;
   }
-  imageCache.set(src, result);
   return result;
 }
 
@@ -170,13 +171,13 @@ async function loadImage(src, outputDir) {
 const h = (type, style, children) => ({ type, props: { style, children } });
 const img = (src, style) => ({ type: "img", props: { src, style } });
 
-function wordmark(text) {
-  const word = String(text).toUpperCase();
-  if (word.length <= 2) return [h("span", { fontSize: 32 }, word)];
+function wordmark(site) {
+  const parts = site.wordmarkParts;
+  if (!parts) return [h("span", { fontSize: 32 }, String(site.wordmark).toUpperCase())];
   return [
-    h("span", { fontSize: 34 }, word.slice(0, 1)),
-    h("span", { fontSize: 27 }, word.slice(1, -1)),
-    h("span", { fontSize: 34 }, word.slice(-1)),
+    h("span", { fontSize: 34 }, parts.first.toUpperCase()),
+    h("span", { fontSize: 27 }, parts.middle.toUpperCase()),
+    h("span", { fontSize: 34 }, parts.last.toUpperCase()),
   ];
 }
 
@@ -188,7 +189,7 @@ function header(site, logoSrc) {
     h("div", { display: "flex", alignItems: "center" }, [
       img(logoSrc, { width: 64, height: 64, marginRight: 14 }),
       h("div", { display: "flex", flexDirection: "column", fontFamily: "Serif", color: COLORS.text }, [
-        h("div", { display: "flex", alignItems: "baseline", letterSpacing: 1.5, lineHeight: 1 }, wordmark(site.wordmark)),
+        h("div", { display: "flex", alignItems: "baseline", letterSpacing: 1.5, lineHeight: 1 }, wordmark(site)),
         h("div", { display: "flex", fontSize: 17, marginTop: 5 }, site.tagline || ""),
       ]),
     ]),
@@ -239,14 +240,14 @@ function infoboxCard(infobox, imageSrc) {
       children.push(h("div", {
         display: "flex", justifyContent: "center", textAlign: "center", fontSize: 15, lineHeight: 1.35,
         color: COLORS.text, padding: "6px 10px 4px",
-      }, infobox.caption.length > 70 ? infobox.caption.slice(0, 68).replace(/\s+\S*$/, "") + "…" : infobox.caption));
+      }, ellipsize(infobox.caption, 70)));
     }
   }
   const maxRows = imageSrc ? 2 : 8;
   for (const row of infobox.rows.slice(0, maxRows)) {
     children.push(h("div", { display: "flex", fontSize: 17, lineHeight: 1.35, padding: "5px 8px", color: COLORS.text }, [
       h("div", { display: "flex", width: 120, flexShrink: 0, fontWeight: 700, paddingRight: 10 }, row.label),
-      h("div", { display: "flex", flex: 1 }, row.value.length > 46 ? row.value.slice(0, 44).replace(/[\s,]+\S*$/, "") + "…" : row.value),
+      h("div", { display: "flex", flex: 1 }, ellipsize(row.value, 46)),
     ]));
   }
   return h("div", {
@@ -260,7 +261,7 @@ function leadLength(runs) {
   return runs.reduce((total, run) => total + run.text.length, 0);
 }
 
-function card(site, page, logoSrc, imageSrc) {
+function cardTree(site, page, logoSrc, imageSrc) {
   const showInfobox = page.infobox && (imageSrc || page.infobox.rows.length > 0);
   const leadRuns = truncateRuns(page.lead, showInfobox ? 330 : 420);
   return h("div", {
@@ -274,7 +275,7 @@ function card(site, page, logoSrc, imageSrc) {
           display: "flex", fontFamily: "Serif", fontSize: page.title.length > 28 ? 52 : 64, lineHeight: 1.2,
           color: COLORS.emphasized, paddingBottom: 10, borderBottom: `1.5px solid ${COLORS.border}`,
         }, page.title),
-        h("div", { display: "flex", fontSize: 19, color: COLORS.text, marginTop: 14 }, page.siteSub),
+        h("div", { display: "flex", fontSize: 19, color: COLORS.text, marginTop: 14 }, site.siteSub),
         leadRuns.length ? leadParagraph(leadRuns) : h("div", { display: "flex" }, []),
         page.nextHeading && leadLength(leadRuns) < (showInfobox ? 220 : 300)
           ? h("div", {
@@ -295,45 +296,75 @@ function ogImagePath(url) {
   return `/og/${clean || "index"}.png`;
 }
 
-const renderCache = new Map();
-
-async function generate({ site, results, outputDir, logoFile }) {
-  if (!site.features.ogImages) return 0;
-  const satori = (await import("satori")).default;
-  const { Resvg } = require("@resvg/resvg-js");
-  const fonts = loadFonts();
-
-  const logoPath = site.logo ? null : logoFile;
-  const logoSrc = site.logo
-    ? await loadImage(site.logo, outputDir)
-    : `data:image/svg+xml;base64,${fs.readFileSync(logoPath).toString("base64")}`;
-
-  let written = 0;
-  for (const result of results) {
-    if (!result.outputPath || !result.outputPath.endsWith(".html") || !result.url) continue;
-    if (/\/404\.html$/.test(result.outputPath)) continue;
-    const page = extractPage(result.content);
-    if (!page.title) continue;
-
-    const imageSrc = page.infobox ? await loadImage(page.infobox.image, outputDir) : null;
-    const key = crypto.createHash("sha1")
-      .update(JSON.stringify([site.wordmark, site.tagline, site.searchPlaceholder, page, (imageSrc || "").length, (logoSrc || "").length]))
-      .digest("hex");
-
-    let png = renderCache.get(key);
-    if (!png) {
-      const tree = card(site, page, logoSrc, imageSrc);
-      const svg = await satori(tree, { width: WIDTH, height: HEIGHT, fonts });
-      png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH }, font: { loadSystemFonts: false } }).render().asPng();
-      renderCache.set(key, png);
-    }
-
-    const file = path.join(outputDir, ogImagePath(result.url));
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, png);
-    written++;
+// Changing the card layout, fonts or renderer invalidates every cached card
+let layoutVersion = null;
+function cardLayoutVersion() {
+  if (!layoutVersion) {
+    const hash = crypto.createHash("sha1").update(fs.readFileSync(__filename));
+    for (const name of ["satori", "@resvg/resvg-js"]) hash.update(require(`${name}/package.json`).version);
+    for (const font of loadFonts()) hash.update(font.data);
+    layoutVersion = hash.digest("hex");
   }
-  return written;
+  return layoutVersion;
 }
 
-module.exports = { generate, ogImagePath, extractPage };
+const sha1 = (value) => crypto.createHash("sha1").update(value || "").digest("hex");
+
+let renderer = null;
+async function loadRenderer() {
+  if (!renderer) {
+    const satori = (await import("satori")).default;
+    const { Resvg } = require("@resvg/resvg-js");
+    renderer = async (tree) => {
+      const svg = await satori(tree, { width: WIDTH, height: HEIGHT, fonts: loadFonts() });
+      return new Resvg(svg, { fitTo: { mode: "width", value: WIDTH }, font: { loadSystemFonts: false } }).render().asPng();
+    };
+  }
+  return renderer;
+}
+
+/**
+ * Write a PNG for every registered card. Cards are cached on disk in `cacheDir`
+ * by their content, so unchanged pages are copied instead of re-rendered
+ * (Cloudflare Pages keeps `.cache` between Eleventy builds).
+ */
+async function generate({ site, cards, outputDir, cacheDir, logoFile, pruneCache = true }) {
+  if (!site.features.ogImages || !cards.size) return 0;
+  const entries = [...cards];
+
+  const usedImages = new Map();
+  const [logoSrc, ...imageSrcs] = await Promise.all([
+    site.logo ? loadImage(site.logo, outputDir, usedImages) : `data:image/svg+xml;base64,${fs.readFileSync(logoFile).toString("base64")}`,
+    ...entries.map(([, card]) => (card.infobox ? loadImage(card.infobox.image, outputDir, usedImages) : null)),
+  ]);
+  imageCache = usedImages;
+
+  await fs.promises.mkdir(cacheDir, { recursive: true });
+  const keep = new Set();
+  const logoHash = sha1(logoSrc);
+  for (const [i, [url, card]] of entries.entries()) {
+    const imageSrc = imageSrcs[i];
+    const key = sha1(JSON.stringify([
+      cardLayoutVersion(), site.wordmark, site.tagline, site.siteSub, site.searchPlaceholder, card, sha1(imageSrc), logoHash,
+    ]));
+    const cached = path.join(cacheDir, `${key}.png`);
+    keep.add(`${key}.png`);
+    if (!fs.existsSync(cached)) {
+      const render = await loadRenderer();
+      await fs.promises.writeFile(cached, await render(cardTree(site, card, logoSrc, imageSrc)));
+    }
+    const file = path.join(outputDir, ogImagePath(url));
+    await fs.promises.mkdir(path.dirname(file), { recursive: true });
+    await fs.promises.copyFile(cached, file);
+  }
+
+  // Forget cards no page uses any more
+  if (pruneCache) {
+    for (const name of await fs.promises.readdir(cacheDir)) {
+      if (name.endsWith(".png") && !keep.has(name)) await fs.promises.rm(path.join(cacheDir, name), { force: true });
+    }
+  }
+  return entries.length;
+}
+
+module.exports = { generate, ogImagePath, pageCard };

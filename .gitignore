@@ -13,3 +13,5 @@ src/content/**/*.webp
 
 # macOS System files
 .DS_Store
+# Build cache (preview cards)
+.cache/

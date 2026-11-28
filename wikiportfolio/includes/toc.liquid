@@ -1,0 +1,15 @@
+{%- comment -%} Table of contents items for one list; headings come from the wikiToc filter {%- endcomment -%}
+<li class="vector-toc-list-item vector-toc-level-1" data-target=""><a class="vector-toc-link" href="#"><div class="vector-toc-text">(Top)</div></a></li>
+{%- for heading in tocHeadings -%}
+<li class="vector-toc-list-item vector-toc-level-{{ heading.level }}" data-target="{{ heading.id }}">
+  {%- if heading.children.size > 0 -%}<button type="button" class="vector-toc-toggle" aria-label="Toggle subsection">{% include "icon.liquid", name: "chevron" %}</button>{%- endif -%}
+  <a class="vector-toc-link" href="#{{ heading.id }}"><div class="vector-toc-text">{{ heading.text }}</div></a>
+  {%- if heading.children.size > 0 -%}
+  <ul>
+    {%- for sub in heading.children -%}
+    <li class="vector-toc-list-item vector-toc-level-2" data-target="{{ sub.id }}"><a class="vector-toc-link" href="#{{ sub.id }}"><div class="vector-toc-text">{{ sub.text }}</div></a></li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</li>
+{%- endfor -%}

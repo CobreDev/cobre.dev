@@ -13,11 +13,7 @@
     {%- for badge in site.footer.badges -%}
     <li>
       <a class="footer-badge" href="{{ badge.url }}">
-        {%- if badge.icon == "camera" -%}
-        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M10 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M7 3 5.5 5H3a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2.5L13 3z"/></svg>
-        {%- elsif badge.icon == "wiki" -%}
-        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 1.6c.9 0 2 1.9 2.4 5.1H7.6C8 4.5 9.1 2.6 10 2.6M7.4 9.3h5.2a17 17 0 0 1 0 1.4H7.4a17 17 0 0 1 0-1.4m-1.6 0a19 19 0 0 0 0 1.4H2.7a7.4 7.4 0 0 1 0-1.4zm8.4 0h3.1a7.4 7.4 0 0 1 0 1.4h-3.1a19 19 0 0 0 0-1.4M10 17.4c-.9 0-2-1.9-2.4-5.1h4.8c-.4 3.2-1.5 5.1-2.4 5.1"/></svg>
-        {%- endif -%}
+        {%- include "icon.liquid", name: badge.icon, bare: true -%}
         <span>{{ badge.label }}<strong>{{ badge.name }}</strong></span>
       </a>
     </li>

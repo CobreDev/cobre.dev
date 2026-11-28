@@ -5,20 +5,19 @@
     {%- if infobox.image -%}
     <tr>
       <td colspan="2" class="infobox-image">
-        <img src="{{ infobox.image }}" alt="{{ infobox.alt | default: infobox.caption | default: title | stripTags | escape }}" width="{{ infobox.imageWidth | default: 220 }}" decoding="async">
+        <img src="{{ infobox.image }}" alt="{{ infobox.alt | default: infobox.caption | default: title | strip_html | escape }}" width="{{ infobox.imageWidth | default: 220 }}" decoding="async">
         {%- if infobox.caption -%}<div class="infobox-caption">{{ infobox.caption | markdownInline }}</div>{%- endif -%}
       </td>
     </tr>
     {%- endif -%}
     {%- for row in infobox.rows -%}
-      {%- if row.header -%}
-    <tr><th colspan="2" class="infobox-header">{{ row.header }}</th></tr>
-      {%- elsif row.label -%}
-    <tr><th scope="row" class="infobox-label">{{ row.label }}</th><td class="infobox-data">{{ row.value | markdownInline }}</td></tr>
-      {%- elsif row.size == 1 -%}
-    <tr><th colspan="2" class="infobox-header">{{ row[0] }}</th></tr>
+      {%- comment -%} Rows are ["Label", "value"], ["Header"], { label, value } or { header } {%- endcomment -%}
+      {%- assign header = row.header -%}
+      {%- if header == nil and row.label == nil and row.size == 1 -%}{%- assign header = row[0] -%}{%- endif -%}
+      {%- if header -%}
+    <tr><th colspan="2" class="infobox-header">{{ header }}</th></tr>
       {%- else -%}
-    <tr><th scope="row" class="infobox-label">{{ row[0] }}</th><td class="infobox-data">{{ row[1] | markdownInline }}</td></tr>
+    <tr><th scope="row" class="infobox-label">{{ row.label | default: row[0] }}</th><td class="infobox-data">{{ row.value | default: row[1] | markdownInline }}</td></tr>
       {%- endif -%}
     {%- endfor -%}
   </tbody>

@@ -1,0 +1,9 @@
+{%- comment -%} One menu section: {% include "menu-portlet.liquid", section: section, icon: "user" %} {%- endcomment -%}
+<div class="vector-menu-portal vector-menu-content">
+  {%- if section.heading -%}<h3 class="vector-menu-heading">{{ section.heading }}</h3>{%- endif -%}
+  <ul>
+    {%- for item in section.items -%}
+    <li><a href="{{ item.url | default: '#' }}"{% if item.action %} data-action="{{ item.action }}"{% endif %}{% if item.title %} title="{{ item.title }}"{% endif %}>{% if icon %}{% include "icon.liquid", name: icon, class: "icon-sm" %}{% endif %}{{ item.text }}</a></li>
+    {%- endfor -%}
+  </ul>
+</div>
