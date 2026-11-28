@@ -1,7 +1,6 @@
 ---
 title: Example App
 date: 2024-03-01
-year: 2024
 summary: A tiny to-do list app
 infobox:
   image: /assets/img/project.svg

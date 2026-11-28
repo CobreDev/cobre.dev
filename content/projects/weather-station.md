@@ -1,7 +1,6 @@
 ---
 title: Weather Station
 date: 2025-06-01
-year: 2025
 summary: An ESP32 weather station for the garden
 infobox:
   rows:

@@ -2,6 +2,8 @@
 
 A portfolio site that looks and works like a Wikipedia article. Write Markdown, get infoboxes, citations, categories, a sticky table of contents, search, and dark mode.
 
+[![The example site's link preview card](https://wikiportfolio.cobre.dev/og/index.png)](https://wikiportfolio.cobre.dev/)
+
 Built on [Eleventy](https://www.11ty.dev/). No client-side framework; just HTML, one stylesheet and one small script.
 
 ## Quick start
@@ -57,12 +59,15 @@ infobox:
     - ["Developer(s)", "[Cobre](/)"]   # [label, value]; values accept Markdown
     - ["Hardware"]                     # A one-item row is a section header
     - { label: "Platform", value: "Pebble" }
+    - { header: "Software" }           # Object form of a section header
 categories:
   - Pebble watchfaces              # Creates /category/pebble-watchfaces/
 ---
 ```
 
 The body is ordinary Markdown. Liquid works too, so you can loop over collections.
+
+The table of contents and [edit] links are built from the page's `##` and `###` headings, including ones written as HTML (`<h2>Gallery</h2>`). Add `data-noedit` to an HTML heading to leave out its [edit] link.
 
 ### Citations
 
@@ -78,7 +83,7 @@ Blotch was released in 2025.[^rebble] It supports every Pebble.[^rebble]
 [^rebble]: {% citeweb "https://apps.rebble.io/..." "Blotch" "Rebble App Store" "February 2025" %}
 ```
 
-`{% references %}` marks where the list goes. Without it, a *References* section is added at the end of the article.
+`{% references %}` marks where the list goes; put it on a line of its own. Without it, a *References* section is added at the end of the article.
 
 ### Shortcodes
 
@@ -94,6 +99,16 @@ Blotch was released in 2025.[^rebble] It supports every Pebble.[^rebble]
 | `{% include "navbox.liquid", box: navboxes.main %}` | A navigation box (see below) |
 
 Markdown tables automatically become `wikitable`s. Absolute links get the external-link arrow, except links to Wikipedia.
+
+### Wikipedia classes in HTML
+
+HTML in an article can use these classes from Wikipedia's own templates:
+
+| Class | Use |
+|---|---|
+| `mbox` (+ `mbox-talk` or `mbox-plain`) | A message box; put the icon in `mbox-image` and the text in `mbox-text` |
+| `div-col` | A list split into columns: `<div class="div-col">` around a `<ul>` |
+| `plainlist` | An unbulleted list inside an infobox value |
 
 ### Navboxes
 
@@ -125,6 +140,8 @@ When someone shares a link in iMessage, Slack, Discord or X, they see a 1200×63
 - On Cloudflare Pages, preview deployments automatically use their own `*.pages.dev` address, so you can test previews before merging. On other hosts, set the `WIKIPORTFOLIO_URL` environment variable for preview builds.
 - Remote infobox images are downloaded at build time. PNG, JPEG, GIF and SVG work; other formats are left out of the card.
 - Set `features.ogImages` to `false` to skip the cards and use the infobox image directly.
+- Add `ogImage: false` to a page's front matter to skip its card (the 404 page does this).
+- Cards are cached in `.cache/wikiportfolio/og/`, so a build only renders cards whose page changed. Cloudflare Pages keeps `.cache` between Eleventy builds automatically.
 
 ## Configuration
 

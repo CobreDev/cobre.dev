@@ -12,97 +12,39 @@
     } catch (e) { /* storage unavailable */ }
   }
 
-  function slug(text) {
-    return text.trim().replace(/\s+/g, "_").replace(/[^\w\-.]/g, "");
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
   }
 
-  /* ---------- Section headings: [edit] links ---------- */
-  var parser = document.querySelector(".mw-parser-output");
-  var editUrl = parser ? parser.getAttribute("data-edit-url") : null;
-  var headings = parser ? Array.prototype.slice.call(parser.querySelectorAll("h2, h3")) : [];
+  /* ---------- Table of contents (rendered at build time) ---------- */
+  var tocItems = Array.prototype.slice.call(document.querySelectorAll(".vector-toc-list-item"));
+  var firstToc = document.querySelector("[data-toc]");
+  var headings = firstToc
+    ? Array.prototype.map.call(firstToc.querySelectorAll(".vector-toc-list-item[data-target]:not([data-target=''])"), function (li) {
+      return document.getElementById(li.getAttribute("data-target"));
+    }).filter(Boolean)
+    : [];
 
-  headings.forEach(function (h) {
-    if (!h.id) h.id = slug(h.textContent);
-    if (h.parentElement.classList.contains("mw-heading")) return;
-    var wrap = document.createElement("div");
-    wrap.className = "mw-heading mw-heading" + h.tagName.charAt(1);
-    h.parentNode.insertBefore(wrap, h);
-    wrap.appendChild(h);
-    if (editUrl && !h.hasAttribute("data-noedit")) {
-      var edit = document.createElement("span");
-      edit.className = "mw-editsection";
-      edit.innerHTML = '<span class="mw-editsection-bracket">[</span><a href="' + editUrl +
-        '" title="Edit section: ' + h.textContent.replace(/"/g, "&quot;") + '">edit</a><span class="mw-editsection-bracket">]</span>';
-      wrap.appendChild(edit);
-    }
+  document.addEventListener("click", function (ev) {
+    var toggle = ev.target.closest(".vector-toc-toggle");
+    if (!toggle) return;
+    ev.preventDefault();
+    toggle.parentElement.classList.toggle("expanded");
   });
 
-  /* ---------- Table of contents ---------- */
-  var tocLists = document.querySelectorAll("[data-toc]");
-
-  function buildToc(list) {
-    var top = document.createElement("li");
-    top.className = "vector-toc-list-item vector-toc-level-1";
-    top.setAttribute("data-target", "");
-    top.innerHTML = '<a class="vector-toc-link" href="#"><div class="vector-toc-text">(Top)</div></a>';
-    list.appendChild(top);
-
-    var currentH2 = null;
-    headings.forEach(function (h) {
-      var li = document.createElement("li");
-      li.className = "vector-toc-list-item vector-toc-level-" + (h.tagName === "H2" ? 1 : 2);
-      li.setAttribute("data-target", h.id);
-      var a = document.createElement("a");
-      a.className = "vector-toc-link";
-      a.href = "#" + h.id;
-      var text = document.createElement("div");
-      text.className = "vector-toc-text";
-      text.textContent = h.textContent;
-      a.appendChild(text);
-      li.appendChild(a);
-
-      if (h.tagName === "H2" || !currentH2) {
-        list.appendChild(li);
-        currentH2 = h.tagName === "H2" ? li : currentH2;
-      } else {
-        var sub = currentH2.querySelector("ul");
-        if (!sub) {
-          sub = document.createElement("ul");
-          currentH2.appendChild(sub);
-          var toggle = document.createElement("button");
-          toggle.type = "button";
-          toggle.className = "vector-toc-toggle";
-          toggle.setAttribute("aria-label", "Toggle subsection");
-          toggle.innerHTML = '<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z"/></svg>';
-          toggle.addEventListener("click", function (ev) {
-            ev.preventDefault();
-            this.parentElement.classList.toggle("expanded");
-          });
-          currentH2.insertBefore(toggle, currentH2.firstChild);
-        }
-        sub.appendChild(li);
-      }
-    });
-  }
-
-  Array.prototype.forEach.call(tocLists, buildToc);
-
-  if (!headings.length) {
-    root.classList.add("no-toc");
-    var start = document.querySelector(".vector-column-start");
-    if (start) start.style.visibility = "hidden";
-    var tocBtn = document.querySelector(".vector-page-titlebar-toc");
-    if (tocBtn) tocBtn.style.display = "none";
-  }
-
   // Highlight the section currently in view
+  var activeId = null;
   function setActive(id) {
-    Array.prototype.forEach.call(document.querySelectorAll(".vector-toc-list-item"), function (li) {
-      var on = li.getAttribute("data-target") === id;
-      li.classList.toggle("vector-toc-list-item-active", on);
+    if (id === activeId) return;
+    activeId = id;
+    tocItems.forEach(function (li) {
+      li.classList.toggle("vector-toc-list-item-active", li.getAttribute("data-target") === id);
     });
     if (!id) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.vector-toc-list-item[data-target="' + id + '"]'), function (li) {
+    tocItems.forEach(function (li) {
+      if (li.getAttribute("data-target") !== id) return;
       var parent = li.parentElement.closest(".vector-toc-list-item");
       if (parent) {
         parent.classList.add("vector-toc-list-item-active", "expanded");
@@ -156,8 +98,7 @@
     if (ev.target.closest(".vector-page-titlebar-toc .vector-toc-link")) closeAll(null);
     if (!ev.target.closest(".vector-search-box") && !ev.target.closest("[data-action='open-search']")) {
       closeSuggestions();
-      var box = document.querySelector(".vector-search-box");
-      if (box) box.classList.remove("open");
+      if (searchBox) searchBox.classList.remove("open");
     }
   });
 
@@ -197,49 +138,27 @@
       });
     } else if (action === "focus-search") {
       ev.preventDefault();
-      var searchInput = document.querySelector("[data-search-input]");
-      var searchBox = document.querySelector(".vector-search-box");
-      if (searchBox) searchBox.classList.add("open");
-      if (searchInput) {
-        searchInput.value = decodeURIComponent(location.pathname.replace(/^\/|\/$/g, "").split("/").pop() || "").replace(/[-_]/g, " ");
-        searchInput.focus();
-        loadIndex(render);
-      }
+      openSearch(decodeURIComponent(location.pathname.replace(/^\/|\/$/g, "").split("/").pop() || "").replace(/[-_]/g, " "));
     } else if (action === "open-search") {
-      var box = document.querySelector(".vector-search-box");
-      box.classList.add("open");
-      box.querySelector("input").focus();
+      openSearch(null);
     }
   });
 
   /* ---------- Appearance ---------- */
-  function syncRadios() {
-    var theme = root.getAttribute("data-theme") || "auto";
-    var size = root.getAttribute("data-text-size") || "standard";
-    var width = root.getAttribute("data-width") || "standard";
-    Array.prototype.forEach.call(document.querySelectorAll(".vector-appearance input"), function (input) {
-      var value = { theme: theme, "text-size": size, width: width }[input.name];
-      input.checked = input.value === value;
-    });
-  }
-  syncRadios();
+  // Each setting is a data-<name> attribute on <html>, absent when it has its default value
+  var APPEARANCE_DEFAULTS = { theme: "auto", "text-size": "standard", width: "standard" };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".vector-appearance input"), function (input) {
+    input.checked = input.value === (root.getAttribute("data-" + input.name) || APPEARANCE_DEFAULTS[input.name]);
+  });
 
   document.addEventListener("change", function (ev) {
     var input = ev.target;
-    if (!input.closest || !input.closest(".vector-appearance")) return;
-    if (input.name === "theme") {
-      if (input.value === "auto") root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", input.value);
-      store("theme", input.value === "auto" ? null : input.value);
-    } else if (input.name === "text-size") {
-      if (input.value === "standard") root.removeAttribute("data-text-size");
-      else root.setAttribute("data-text-size", input.value);
-      store("text-size", input.value === "standard" ? null : input.value);
-    } else if (input.name === "width") {
-      if (input.value === "wide") root.setAttribute("data-width", "wide");
-      else root.removeAttribute("data-width");
-      store("width", input.value === "wide" ? "wide" : null);
-    }
+    if (!input.closest || !input.closest(".vector-appearance") || !(input.name in APPEARANCE_DEFAULTS)) return;
+    var custom = input.value !== APPEARANCE_DEFAULTS[input.name];
+    if (custom) root.setAttribute("data-" + input.name, input.value);
+    else root.removeAttribute("data-" + input.name);
+    store(input.name, custom ? input.value : null);
   });
 
   /* ---------- Search ---------- */
@@ -261,15 +180,19 @@
       });
   }
 
+  var searchBox = document.querySelector(".vector-search-box");
   var input = document.querySelector("[data-search-input]");
   var results = document.querySelector("[data-search-results]");
   var form = document.querySelector("[data-search-form]");
   var activeIndex = -1;
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
+  // Open the search box and focus it; with a query, prefill it and show suggestions
+  function openSearch(query) {
+    if (searchBox) searchBox.classList.add("open");
+    if (!input) return;
+    if (query !== null) input.value = query;
+    input.focus();
+    if (query !== null) loadIndex(render);
   }
 
   function closeSuggestions() {

@@ -1,0 +1,22 @@
+{%- comment -%}
+  An inline SVG icon: {% include "icon.liquid", name: "search", class: "icon-sm" %}
+  `bare: true` leaves off the .icon class (sized by its container instead). Unknown names render nothing.
+{%- endcomment -%}
+{%- capture shape -%}
+{%- case name -%}
+{%- when "search" -%}<path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8"/>
+{%- when "chevron" -%}<path d="m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z"/>
+{%- when "user" -%}<path d="M10 11c-5.92 0-8 3-8 5v3h16v-3c0-2-2.08-5-8-5"/><circle cx="10" cy="5.5" r="4.5"/>
+{%- when "menu" -%}<path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/>
+{%- when "ellipsis" -%}<circle cx="10" cy="10" r="2"/><circle cx="3" cy="10" r="2"/><circle cx="17" cy="10" r="2"/>
+{%- when "toc" -%}<path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zM3 3v2h14V3z"/>
+{%- when "language" -%}<path d="M20 18h-1.44a.6.6 0 0 1-.4-.12.8.8 0 0 1-.23-.31L17 15h-5l-1 2.54a.8.8 0 0 1-.22.3.6.6 0 0 1-.4.14H9l4.55-11.47h1.89zm-3.53-4.31L14.89 9.5a12 12 0 0 1-.39-1.24q-.09.37-.19.69l-.19.56-1.58 4.19zm-6.3-1.58a13.4 13.4 0 0 1-2.91-1.41 11.46 11.46 0 0 0 2.81-5.37H12V4H7.31a4 4 0 0 0-.2-.56C6.87 2.79 6.6 2 6.6 2l-1.47.5s.4.89.6 1.5H0v1.33h2.15A11.23 11.23 0 0 0 5 10.7a17.2 17.2 0 0 1-5 2.1q.56.82.87 1.38a23.3 23.3 0 0 0 5.22-2.51 15.6 15.6 0 0 0 3.56 1.77zM3.63 5.33h4.91a8.1 8.1 0 0 1-2.45 4.45 9.1 9.1 0 0 1-2.46-4.45"/>
+{%- when "camera" -%}<path d="M10 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M7 3 5.5 5H3a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2.5L13 3z"/>
+{%- when "wiki" -%}<path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 1.6c.9 0 2 1.9 2.4 5.1H7.6C8 4.5 9.1 2.6 10 2.6M7.4 9.3h5.2a17 17 0 0 1 0 1.4H7.4a17 17 0 0 1 0-1.4m-1.6 0a19 19 0 0 0 0 1.4H2.7a7.4 7.4 0 0 1 0-1.4zm8.4 0h3.1a7.4 7.4 0 0 1 0 1.4h-3.1a19 19 0 0 0 0-1.4M10 17.4c-.9 0-2-1.9-2.4-5.1h4.8c-.4 3.2-1.5 5.1-2.4 5.1"/>
+{%- endcase -%}
+{%- endcapture -%}
+{%- if shape != "" -%}
+{%- if bare -%}<svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">{{ shape }}</svg>
+{%- else -%}<svg class="icon{% if class %} {{ class }}{% endif %}" viewBox="0 0 20 20" aria-hidden="true">{{ shape }}</svg>
+{%- endif -%}
+{%- endif -%}

@@ -39,13 +39,13 @@ In 2025 Doe built a [Weather Station](/projects/weather-station/) from an ESP32 
 | Title | Year | Description |
 |---|---|---|
 {%- for project in collections.projects reversed %}
-| *[{{ project.data.title }}]({{ project.url }})* | {{ project.data.year }} | {{ project.data.summary }} |
+| *[{{ project.data.title }}]({{ project.url }})* | {{ project.date | date: "%Y", "UTC" }} | {{ project.data.summary }} |
 {%- endfor %}
 
 ## External links
 
 - [Official website](https://example.com)
-- [GitHub](https://github.com/)
+- [GitHub](https://github.com/cobredev/wikiportfolio)
 
 ## References
 

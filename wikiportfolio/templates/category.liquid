@@ -10,7 +10,7 @@ excludeFromSearch: true
 eleventyComputed:
   title: "{{ category.name }}"
 ---
-<h2 id="Pages_in_category">Pages in category "{{ category.name }}"</h2>
+<div class="mw-heading mw-heading2"><h2 id="Pages_in_category">Pages in category "{{ category.name }}"</h2></div>
 <p>The following {{ category.pages.size }} page{% if category.pages.size != 1 %}s are{% else %} is{% endif %} in this category, out of {{ category.pages.size }} total.</p>
 <div class="mw-category">
   {%- assign currentLetter = "" -%}
@@ -18,10 +18,10 @@ eleventyComputed:
     {%- assign letter = item.data.title | slice: 0 | upcase -%}
     {%- if letter != currentLetter -%}
       {%- unless forloop.first -%}</ul></div>{%- endunless -%}
-      <div class="mw-category-group"><h3>{{ letter }}</h3><ul>
+      <div class="mw-category-group"><div class="mw-heading mw-heading3"><h3>{{ letter }}</h3></div><ul>
       {%- assign currentLetter = letter -%}
     {%- endif -%}
-    <li><a href="{{ item.url }}">{% if item.data.namespace %}{{ item.data.namespace }}:{% endif %}{{ item.data.title }}</a></li>
+    <li><a href="{{ item.url }}">{{ item.data.fullTitle }}</a></li>
     {%- if forloop.last -%}</ul></div>{%- endif -%}
   {%- endfor -%}
 </div>
