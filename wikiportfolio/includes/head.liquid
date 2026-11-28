@@ -4,9 +4,22 @@
   <title>{{ fullTitle }} - {{ site.name }}</title>
   <meta name="description" content="{{ summary | default: site.description | stripTags | escape }}">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="{% if page.url == "/" %}website{% else %}article{% endif %}">
   <meta property="og:title" content="{{ fullTitle | escape }}">
   <meta property="og:site_name" content="{{ site.name | escape }}">
-  {%- if infobox.image %}
+  {%- if summary %}
+  <meta property="og:description" content="{{ summary | stripTags | escape }}">
+  {%- endif %}
+  {%- if site.url != "" %}
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- endif %}
+  {%- if site.features.ogImages and page.url %}
+  <meta property="og:image" content="{{ site.url }}{{ page.url | ogImagePath }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ fullTitle | escape }} - {{ site.name | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- elsif infobox.image %}
   <meta property="og:image" content="{% if infobox.image contains '://' %}{{ infobox.image }}{% else %}{{ site.url }}{{ infobox.image }}{% endif %}">
   {%- endif %}
   <script>

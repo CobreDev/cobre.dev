@@ -10,6 +10,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const markdownIt = require("markdown-it");
 const markdownItFootnote = require("markdown-it-footnote");
+const og = require("./og");
 
 const FRAMEWORK_DIR = __dirname;
 
@@ -33,6 +34,7 @@ const DEFAULTS = {
     appearance: true,
     search: true,
     toc: true,
+    ogImages: true,
   },
   talkPage: "/talk/",
   searchPlaceholder: null,
@@ -83,6 +85,16 @@ function readConfig(configPath) {
   site.siteSub = site.siteSub || `From ${site.name}, ${String(site.tagline).toLowerCase()}`;
   site.searchPlaceholder = site.searchPlaceholder || `Search ${site.name}`;
   site.repository.url = String(site.repository.url || "").replace(/\/+$/, "");
+  // Preview deployments use their own address for absolute URLs (social cards).
+  // WIKIPORTFOLIO_URL overrides everything; on Cloudflare Pages, non-production
+  // branches use the deployment's own URL.
+  const env = process.env;
+  if (env.WIKIPORTFOLIO_URL) {
+    site.url = env.WIKIPORTFOLIO_URL;
+  } else if (env.CF_PAGES === "1" && env.CF_PAGES_URL && env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== site.repository.branch) {
+    site.url = env.CF_PAGES_URL;
+  }
+  site.url = String(site.url || "").replace(/\/+$/, "");
   site.footer.badges = [
     ...(site.footer.badges || []),
     { label: "Powered by", name: "Wikiportfolio", url: "https://github.com/cobredev/wikiportfolio", icon: "wiki" },
@@ -217,6 +229,19 @@ module.exports = function wikiportfolio(eleventyConfig, options = {}) {
 
   /* Filters */
   eleventyConfig.addFilter("lastModified", lastModified);
+  eleventyConfig.addFilter("ogImagePath", og.ogImagePath);
+
+  // Social preview cards, rendered after the pages are written
+  eleventyConfig.on("eleventy.after", async ({ results, dir }) => {
+    const outputDir = path.resolve(dir.output || "_site");
+    const count = await og.generate({
+      site,
+      results: results || [],
+      outputDir,
+      logoFile: path.join(FRAMEWORK_DIR, "assets", "favicon.svg"),
+    });
+    if (count) console.log(`[wikiportfolio] Wrote ${count} preview card${count === 1 ? "" : "s"}`);
+  });
   eleventyConfig.addFilter("wikiAnchor", anchor);
   eleventyConfig.addFilter("markdownInline", (value) => md.renderInline(String(value ?? "")));
   eleventyConfig.addFilter("stripTags", (value) => String(value ?? "").replace(/<[^>]*>/g, ""));
