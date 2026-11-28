@@ -30,6 +30,10 @@ categories:
 
 Cobre's best-known projects include the [Blotch](/projects/blotch/) watchface, the [Big Date](/projects/big-date/) Pebble app, a [Trinity](/projects/trinity/) CoreXY 3D printer conversion, and [Karting Hub](/projects/karting-hub/), a lap-time dashboard for endurance kart racing.[^github]
 
+## Name
+
+*Cobre* is the Spanish word for [copper](https://en.wikipedia.org/wiki/Copper), chosen for its resemblance to Cooper, Cobre's given name. It is also one letter away from *[cobra](https://en.wikipedia.org/wiki/Cobra)*, the inspiration for Cobre's profile picture.
+
 ## Photography
 
 {% main "/photography/" "cobre.photos" %}
