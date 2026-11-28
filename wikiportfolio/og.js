@@ -106,7 +106,12 @@ function pageCard({ fullTitle, title, infobox, content }, renderInline) {
   const nextHeading = [...afterLead.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
     .map((m) => stripTags(m[1]))
     .find((text) => text && !BOILERPLATE_HEADINGS.test(text));
-  const plain = (markdown) => stripTags(renderInline(String(markdown ?? "")));
+  // List items (e.g. a plainlist in an infobox value) and line breaks become ", ".
+  const plain = (markdown) => stripTags(
+    renderInline(String(markdown ?? ""))
+      .replace(/<\/li>\s*<li\b[^>]*>/gi, ", ")
+      .replace(/<br\s*\/?>/gi, ", ")
+  );
 
   let box = null;
   if (infobox) {
