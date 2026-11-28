@@ -1,0 +1,27 @@
+---
+pagination:
+  data: collections.wikiCategories
+  size: 1
+  alias: category
+  addAllPagesToCollections: true
+permalink: "/category/{{ category.slug }}/"
+namespace: Category
+excludeFromSearch: true
+eleventyComputed:
+  title: "{{ category.name }}"
+---
+<h2 id="Pages_in_category">Pages in category "{{ category.name }}"</h2>
+<p>The following {{ category.pages.size }} page{% if category.pages.size != 1 %}s are{% else %} is{% endif %} in this category, out of {{ category.pages.size }} total.</p>
+<div class="mw-category">
+  {%- assign currentLetter = "" -%}
+  {%- for item in category.pages -%}
+    {%- assign letter = item.data.title | slice: 0 | upcase -%}
+    {%- if letter != currentLetter -%}
+      {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+      <div class="mw-category-group"><h3>{{ letter }}</h3><ul>
+      {%- assign currentLetter = letter -%}
+    {%- endif -%}
+    <li><a href="{{ item.url }}">{% if item.data.namespace %}{{ item.data.namespace }}:{% endif %}{{ item.data.title }}</a></li>
+    {%- if forloop.last -%}</ul></div>{%- endif -%}
+  {%- endfor -%}
+</div>

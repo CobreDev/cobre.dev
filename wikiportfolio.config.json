@@ -1,0 +1,93 @@
+{
+  "name": "Wikiportfolio",
+  "tagline": "The Free Portfolio",
+  "url": "https://example.com",
+  "language": "en",
+  "description": "Jane Doe's portfolio.",
+  "repository": {
+    "url": "https://github.com/your-username/your-wikiportfolio",
+    "branch": "main"
+  },
+  "features": {
+    "tabs": false,
+    "languages": false,
+    "editLinks": false,
+    "appearance": true,
+    "search": true,
+    "toc": true
+  },
+  "talkPage": "/talk/",
+  "headerLinks": [
+    {
+      "text": "Contact",
+      "url": "mailto:jane@example.com"
+    },
+    {
+      "text": "GitHub",
+      "url": "https://github.com/"
+    }
+  ],
+  "userMenu": [
+    {
+      "items": [
+        {
+          "text": "GitHub",
+          "url": "https://github.com/"
+        },
+        {
+          "text": "Email",
+          "url": "mailto:jane@example.com"
+        }
+      ]
+    }
+  ],
+  "mainMenu": [
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "text": "Main page",
+          "url": "/"
+        },
+        {
+          "text": "Projects",
+          "url": "/#Projects"
+        },
+        {
+          "text": "Random article",
+          "action": "random"
+        },
+        {
+          "text": "All categories",
+          "url": "/category/"
+        },
+        {
+          "text": "Contact",
+          "url": "/talk/"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "license": {
+      "text": "Creative Commons Attribution-ShareAlike 4.0 License",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "text": "",
+    "links": [
+      {
+        "text": "About",
+        "url": "/"
+      },
+      {
+        "text": "Contact",
+        "url": "/talk/"
+      },
+      {
+        "text": "Categories",
+        "url": "/category/"
+      }
+    ],
+    "badges": []
+  }
+}

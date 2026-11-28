@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="wp-logo-shade" cx="36%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e4e6e9"/>
+      <stop offset="1" stop-color="#9aa0a6"/>
+    </radialGradient>
+    <clipPath id="wp-logo-clip"><circle cx="50" cy="50" r="45"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="45" fill="url(#wp-logo-shade)"/>
+  <g clip-path="url(#wp-logo-clip)" fill="none" stroke="#8c9196" stroke-width="0.9">
+    <ellipse cx="50" cy="50" rx="15" ry="45"/>
+    <ellipse cx="50" cy="50" rx="31" ry="45"/>
+    <path d="M50 5v90M5 50h90M9 31q41 7 82 0M9 69q41 -7 82 0M20 16q30 5 60 0M20 84q30 -5 60 0"/>
+  </g>
+  <g transform="translate(50 52) rotate(-8)">
+    <rect x="-18" y="-24" width="40" height="50" rx="2" fill="#fbfbfa" stroke="#54595d" stroke-width="1.4"/>
+    <rect x="-23" y="-27" width="40" height="50" rx="2" fill="#ffffff" stroke="#202122" stroke-width="1.6"/>
+    <rect x="-18" y="-22" width="30" height="21" fill="#c8ccd1"/>
+    <circle cx="4" cy="-15" r="3.2" fill="#ffffff"/>
+    <path d="M-18 -1l9-10 6 6 5-4 10 8z" fill="#72777d"/>
+    <path d="M-18 6h30M-18 11h30M-18 16h20" stroke="#a2a9b1" stroke-width="1.6"/>
+  </g>
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#72777d" stroke-width="1"/>
+</svg>

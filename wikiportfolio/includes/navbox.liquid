@@ -1,0 +1,15 @@
+{%- comment -%}
+  Usage: {% include "navbox.liquid", box: navboxes.main %}
+  where content/_data/navboxes.json has { "main": { "title": "...", "titleUrl": "/", "groups": [ { "name": "...", "links": [ { "text": "...", "url": "..." } ] } ] } }
+{%- endcomment -%}
+<table class="navbox" role="navigation" aria-label="{{ box.title | escape }}">
+  <tbody>
+    <tr><th colspan="2" class="navbox-title" scope="col">{% if box.titleUrl %}<a href="{{ box.titleUrl }}">{{ box.title }}</a>{% else %}{{ box.title }}{% endif %}</th></tr>
+    {%- for group in box.groups -%}
+    <tr>
+      <th scope="row" class="navbox-group">{{ group.name }}</th>
+      <td class="navbox-list {% cycle 'odd', 'even' %} hlist"><ul>{%- for link in group.links -%}<li><a href="{{ link.url }}">{{ link.text }}</a></li>{%- endfor -%}</ul></td>
+    </tr>
+    {%- endfor -%}
+  </tbody>
+</table>

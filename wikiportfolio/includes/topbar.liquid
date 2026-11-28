@@ -1,0 +1,80 @@
+{%- assign wm = site.wordmark -%}
+{%- assign wmSize = wm | size -%}
+{%- assign wmMiddle = wmSize | minus: 2 -%}
+<header class="vector-header mw-header">
+  <div class="vector-header-start">
+    <nav class="vector-main-menu-landmark vector-dropdown" aria-label="Site">
+      <button type="button" class="button-quiet icon-only" data-dropdown aria-label="Main menu" title="Main menu">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3v2h18V3zm0 8h18V9H1zm0 6h18v-2H1z"/></svg>
+      </button>
+      <div class="vector-dropdown-content align-left">
+        <div class="vector-pinnable-header"><span class="label">Main menu</span></div>
+        {%- for section in site.mainMenu -%}
+        <div class="vector-menu-portal vector-menu-content">
+          {%- if section.heading -%}<h3 class="vector-menu-heading">{{ section.heading }}</h3>{%- endif -%}
+          <ul>
+            {%- for item in section.items -%}
+            <li><a href="{{ item.url | default: '#' }}"{% if item.action %} data-action="{{ item.action }}"{% endif %}{% if item.title %} title="{{ item.title }}"{% endif %}>{{ item.text }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        {%- endfor -%}
+      </div>
+    </nav>
+
+    <a href="/" class="mw-logo" title="Visit the main page">
+      {% include "logo.liquid" %}
+      <span class="mw-logo-container">
+        <span class="mw-logo-wordmark">{%- if wmSize > 2 -%}<span class="cap">{{ wm | slice: 0 }}</span>{{ wm | slice: 1, wmMiddle }}<span class="cap">{{ wm | slice: -1 }}</span>{%- else -%}{{ wm }}{%- endif -%}</span>
+        {%- if site.tagline -%}<span class="mw-logo-tagline">{{ site.tagline }}</span>{%- endif -%}
+      </span>
+    </a>
+
+    {%- if site.features.search -%}
+    <div class="vector-search-box" role="search">
+      <form action="/" class="search-form" data-search-form autocomplete="off">
+        <div class="search-input-wrap">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8"/></svg>
+          <input class="search-input" type="search" name="search" placeholder="{{ site.searchPlaceholder }}" aria-label="{{ site.searchPlaceholder }}" accesskey="f" data-search-input>
+        </div>
+        <button type="submit" class="button search-button">Search</button>
+      </form>
+      <ul class="search-suggestions" role="listbox" data-search-results></ul>
+    </div>
+    {%- endif -%}
+  </div>
+
+  <nav class="vector-header-end" aria-label="Personal tools">
+    {%- if site.features.search -%}
+    <button type="button" class="button-quiet icon-only search-toggle" data-action="open-search" aria-label="Search" title="{{ site.searchPlaceholder }}">
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8"/></svg>
+    </button>
+    {%- endif -%}
+    <div class="vector-user-links">
+      {%- if site.headerLinks.size > 0 -%}
+      <ul class="user-links-text">
+        {%- for link in site.headerLinks -%}<li><a href="{{ link.url }}">{{ link.text }}</a></li>{%- endfor -%}
+      </ul>
+      {%- endif -%}
+      {%- if site.userMenu.size > 0 -%}
+      <div class="vector-dropdown user-menu">
+        <button type="button" class="button-quiet icon-only" data-dropdown aria-label="Personal tools" title="More options">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2"/><circle cx="3" cy="10" r="2"/><circle cx="17" cy="10" r="2"/></svg>
+        </button>
+        <div class="vector-dropdown-content align-right">
+          {%- for section in site.userMenu -%}
+          <div class="vector-menu-portal vector-menu-content">
+            {%- if section.heading -%}<h3 class="vector-menu-heading">{{ section.heading }}</h3>{%- endif -%}
+            <ul>
+              {%- for item in section.items -%}
+              <li><a href="{{ item.url }}"><svg class="icon icon-sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 11c-5.92 0-8 3-8 5v3h16v-3c0-2-2.08-5-8-5"/><circle cx="10" cy="5.5" r="4.5"/></svg>{{ item.text }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+    </div>
+  </nav>
+</header>

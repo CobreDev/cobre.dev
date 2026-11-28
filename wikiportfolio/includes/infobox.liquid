@@ -1,0 +1,25 @@
+<table class="infobox{% if infobox.class %} {{ infobox.class }}{% endif %}">
+  <tbody>
+    <tr><th colspan="2" class="infobox-above">{{ infobox.title | default: title }}</th></tr>
+    {%- if infobox.subtitle -%}<tr><td colspan="2" class="infobox-subheader">{{ infobox.subtitle | markdownInline }}</td></tr>{%- endif -%}
+    {%- if infobox.image -%}
+    <tr>
+      <td colspan="2" class="infobox-image">
+        <img src="{{ infobox.image }}" alt="{{ infobox.alt | default: infobox.caption | default: title | stripTags | escape }}" width="{{ infobox.imageWidth | default: 220 }}" decoding="async">
+        {%- if infobox.caption -%}<div class="infobox-caption">{{ infobox.caption | markdownInline }}</div>{%- endif -%}
+      </td>
+    </tr>
+    {%- endif -%}
+    {%- for row in infobox.rows -%}
+      {%- if row.header -%}
+    <tr><th colspan="2" class="infobox-header">{{ row.header }}</th></tr>
+      {%- elsif row.label -%}
+    <tr><th scope="row" class="infobox-label">{{ row.label }}</th><td class="infobox-data">{{ row.value | markdownInline }}</td></tr>
+      {%- elsif row.size == 1 -%}
+    <tr><th colspan="2" class="infobox-header">{{ row[0] }}</th></tr>
+      {%- else -%}
+    <tr><th scope="row" class="infobox-label">{{ row[0] }}</th><td class="infobox-data">{{ row[1] | markdownInline }}</td></tr>
+      {%- endif -%}
+    {%- endfor -%}
+  </tbody>
+</table>

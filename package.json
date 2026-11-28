@@ -1,0 +1,19 @@
+{
+  "name": "wikiportfolio",
+  "version": "1.0.0",
+  "description": "A portfolio site that looks and works like a Wikipedia article.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "markdown-it": "14.1.0",
+    "markdown-it-footnote": "4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

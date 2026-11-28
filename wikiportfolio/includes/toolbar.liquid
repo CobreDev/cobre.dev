@@ -1,0 +1,57 @@
+{%- if namespace == "Talk" -%}
+  {%- assign articleTabUrl = subjectPage | default: "/" -%}
+  {%- assign talkTabUrl = page.url -%}
+{%- else -%}
+  {%- assign articleTabUrl = page.url -%}
+  {%- assign talkTabUrl = talkPage | default: site.talkPage -%}
+{%- endif -%}
+<div class="vector-page-toolbar">
+  <div class="vector-page-toolbar-container">
+    <nav class="vector-menu-tabs" aria-label="Namespaces">
+      <ul>
+        <li class="{% unless namespace == 'Talk' %}selected{% endunless %}"><a href="{{ articleTabUrl }}" title="View the content page">{% if namespace and namespace != "Talk" %}{{ namespace }}{% else %}Article{% endif %}</a></li>
+        {%- if talkTabUrl -%}<li class="{% if namespace == 'Talk' %}selected{% endif %}"><a href="{{ talkTabUrl }}" title="Discussion about the content page">Talk</a></li>{%- endif -%}
+      </ul>
+    </nav>
+    <nav class="vector-menu-tabs vector-menu-tabs-right" aria-label="Views">
+      <ul>
+        <li class="selected"><a href="{{ page.url }}">Read</a></li>
+        {%- if editUrl -%}
+        <li><a href="{{ editUrl }}" title="Edit this page">Edit</a></li>
+        <li><a href="{{ historyUrl }}" title="Past revisions of this page"><span class="tab-label-optional">View </span>history</a></li>
+        {%- endif -%}
+        <li class="vector-dropdown">
+          <button type="button" class="tab-button" data-dropdown>
+            Tools
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z"/></svg>
+          </button>
+          <div class="vector-dropdown-content align-right">
+            <div class="vector-pinnable-header"><span class="label">Tools</span></div>
+            <div class="vector-menu-portal vector-menu-content">
+              <h3 class="vector-menu-heading">Actions</h3>
+              <ul>
+                <li><a href="{{ page.url }}">Read</a></li>
+                {%- if editUrl -%}
+                <li><a href="{{ editUrl }}">Edit</a></li>
+                <li><a href="{{ historyUrl }}">View history</a></li>
+                {%- endif -%}
+              </ul>
+            </div>
+            <div class="vector-menu-portal vector-menu-content">
+              <h3 class="vector-menu-heading">General</h3>
+              <ul>
+                <li><a href="/category/">All categories</a></li>
+                {%- if sourceUrl -%}<li><a href="{{ sourceUrl }}">Page source</a></li>{%- endif -%}
+                <li><a href="#" data-action="copy-link">Copy link</a></li>
+              </ul>
+            </div>
+            <div class="vector-menu-portal vector-menu-content">
+              <h3 class="vector-menu-heading">Print/export</h3>
+              <ul><li><a href="#" data-action="print">Printable version</a></li></ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
