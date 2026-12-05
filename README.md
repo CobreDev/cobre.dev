@@ -14,7 +14,7 @@ npm run build    # static site in _site/
 
 ## Contact
 
-- [Email](mailto:cobre@cobre.dev)
+- [Email](mailto:cooper@cobre.dev)
 - [X](https://x.com/cobrehull)
 
 ## Credit

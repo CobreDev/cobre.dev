@@ -14,7 +14,7 @@ infobox:
     - ["Known for", '<div class="plainlist"><ul><li><a href="/projects/blotch/">Blotch</a></li><li><a href="/projects/karting-hub/">Karting Hub</a></li><li><a href="/projects/telemetrydash/">TelemetryDash</a></li></ul></div>']
     - ["Website", '<div class="plainlist"><ul><li><a class="external" href="https://cobre.dev/">cobre.dev</a></li><li><a class="external" href="https://cobre.photos/">cobre.photos</a></li></ul></div>']
     - ["Links"]
-    - ["Email", "[cobre@cobre.dev](mailto:cobre@cobre.dev)"]
+    - ["Email", "[cooper@cobre.dev](mailto:cooper@cobre.dev)"]
     - ["GitHub", "[cobredev](https://github.com/cobredev)"]
     - ["X", "[@cobrehull](https://x.com/cobrehull)"]
     - ["Instagram", "[@cobre.photos](https://www.instagram.com/cobre.photos/)"]
@@ -80,7 +80,7 @@ Cobre's most recent project, the [ESP32 HUD](/projects/esp32-hud/) (November 202
 - [Official website](https://cobre.dev/)
 - [GitHub](https://github.com/cobredev)
 - [X](https://x.com/cobrehull)
-- [Email](mailto:cobre@cobre.dev)
+- [Email](mailto:cooper@cobre.dev)
 - [Photography Portfolio](https://cobre.photos/)
 - [Instagram](https://www.instagram.com/cobre.photos/)
 
