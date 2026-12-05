@@ -16,7 +16,7 @@ infobox:
     - ["Links"]
     - ["Email", "[cobre@cobre.dev](mailto:cobre@cobre.dev)"]
     - ["GitHub", "[cobredev](https://github.com/cobredev)"]
-    - ["Twitter", "[@cobredev](https://twitter.com/cobredev)"]
+    - ["X", "[@cobrehull](https://x.com/cobrehull)"]
     - ["Instagram", "[@cobre.photos](https://www.instagram.com/cobre.photos/)"]
 categories:
   - Photographers
@@ -79,7 +79,7 @@ Cobre's most recent project, the [ESP32 HUD](/projects/esp32-hud/) (November 202
 
 - [Official website](https://cobre.dev/)
 - [GitHub](https://github.com/cobredev)
-- [Twitter](https://twitter.com/cobredev)
+- [X](https://x.com/cobrehull)
 - [Email](mailto:cobre@cobre.dev)
 - [Photography Portfolio](https://cobre.photos/)
 - [Instagram](https://www.instagram.com/cobre.photos/)

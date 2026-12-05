@@ -15,7 +15,7 @@ npm run build    # static site in _site/
 ## Contact
 
 - [Email](mailto:cobre@cobre.dev)
-- [Twitter](https://twitter.com/cobredev)
+- [X](https://x.com/cobrehull)
 
 ## Credit
 This site was originally based on [pbsv's portfolio](https://pbossev.pages.dev), the portfolio site of a photographer friend. He graciously allowed me to fork [his code](https://github.com/pbossev/portfolio/) and use it for myself. Thanks!

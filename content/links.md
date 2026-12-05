@@ -25,7 +25,7 @@ The best way to reach [Cobre](/) is by [email at cobre@cobre.dev](mailto:cobre@c
 | Site | Link |
 |---|---|
 | GitHub | [github.com/cobredev](https://github.com/cobredev) |
-| Twitter | [twitter.com/cobredev](https://twitter.com/cobredev) |
+| X | [x.com/cobrehull](https://x.com/cobrehull) |
 | Email | [cobre@cobre.dev](mailto:cobre@cobre.dev) |
 | Photography Portfolio | [cobre.photos](https://cobre.photos/) |
 | Instagram | [instagram.com/cobre.photos](https://www.instagram.com/cobre.photos/) |
